@@ -472,6 +472,28 @@ function M.compile_and_run()
     end
 
     ---------------------------------------------------------------------------
+    -- JavaScript / TypeScript
+    ---------------------------------------------------------------------------
+
+    if ft == 'javascript' or ft == 'typescript' then
+        local node = find_executable('node')
+
+        if not node then
+            return
+        end
+
+        run_in_terminal(
+            {
+                node,
+                src,
+            },
+            src_dir
+        )
+
+        return
+    end
+
+    ---------------------------------------------------------------------------
     -- Rust
     ---------------------------------------------------------------------------
 
