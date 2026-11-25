@@ -1,0 +1,103 @@
+# nvim-lspconfig and language features
+
+[Documentation index](README.md) · Plugin spec:
+[`lua/plugins/nvim-lspconfig.lua`](../lua/plugins/nvim-lspconfig.lua) · Server
+configuration: [`lua/config/lsp.lua`](../lua/config/lsp.lua).
+
+nvim-lspconfig supplies server definitions; the actual language servers are
+external executables. Opening a matching file starts a server only when that
+executable is installed and a project root can be identified.
+
+## Servers and root detection
+
+| Filetype | Executable | Root markers |
+|---|---|---|
+| C / C++ | `clangd` | `compile_commands.json`, `compile_flags.txt`, `Makefile`, `.git` |
+| Lua | `lua-language-server` | `.luarc.json`, `.luarc.jsonc`, `.git` |
+| Python | `pylsp` | `pyproject.toml`, `setup.py`, `requirements.txt`, `.git` |
+| Rust | `rust-analyzer` | `Cargo.toml`, `.git` |
+| JavaScript / TypeScript | `typescript-language-server` | nvim-lspconfig's `ts_ls` defaults |
+| C# | `roslyn-language-server` | `.sln`, `.slnx`, `.csproj`, `.git` |
+
+For reliable C/C++ indexing, generate `compile_commands.json` in the project.
+For TypeScript, install both `typescript@6` and `typescript-language-server`;
+TypeScript 7's native implementation does not provide the expected
+`tsserver.js`.
+
+## Navigation and refactoring
+
+| Key | Action |
+|---|---|
+| `<leader>]` | Definition |
+| `<leader>[` / `<C-o>` | Return to previous jump location |
+| `<leader>i` | Implementation |
+| `<leader>p` | Type definition |
+| `gri` | Implementation (Neovim default alternative) |
+| `grr` | References |
+| `grn` | Rename symbol |
+| `gra` | Code actions (Normal or Visual mode where supported) |
+| `gO` | Document symbols |
+| `K` | Hover documentation |
+
+Jumps use Neovim's jumplist. `<C-o>` goes back and `<C-i>` goes forward, which
+is often more reliable than trying to remember which buffer a definition came
+from.
+
+The earlier custom declaration mapping on `<leader>d` is overwritten later by
+the diagnostic mapping in `lua/mappings.lua`; **`<leader>d` shows diagnostics,
+not declarations** in the current configuration.
+
+## Diagnostics
+
+Diagnostics appear as virtual text inline.
+
+- `<leader>e`: next diagnostic with a floating detail window.
+- `<leader>E`: previous diagnostic with details.
+- `<leader>d`: show the current line's diagnostic in a float.
+- `:lua vim.diagnostic.setqflist()`: put diagnostics in the quickfix list when
+  you want to navigate them as a list.
+
+Rust-analyzer diagnostics are deliberately disabled in `lua/config/lsp.lua`.
+For Python, `pycodestyle` and `pyflakes` are disabled while flake8 is enabled
+with a line-length limit of 80 and complexity limit of 25; the flake8 plugin
+and its checks must be available to `pylsp`.
+
+## Completion
+
+Supported servers enable Neovim's built-in completion with automatic trigger.
+
+- `<C-n>` / `<C-p>`: next/previous completion item.
+- `<C-y>`: accept the selected item.
+- `<C-e>`: cancel completion.
+
+The configuration uses `noinsert` and `noselect`, so typing should not insert a
+candidate before you explicitly select and accept it. Tab is left to the AI
+completion plugins; use Ctrl keys for LSP completion to avoid that overlap.
+
+## Formatting and code actions
+
+There is no dedicated format mapping. When the active server supports it, run:
+
+```vim
+:lua vim.lsp.buf.format()
+```
+
+Use `gra` for server-provided actions such as imports, quick fixes, or refactors.
+Availability depends on the server and cursor context; a code-action menu being
+empty does not necessarily mean the server failed.
+
+## When a server does not attach
+
+1. Verify its executable is on `PATH` (for example, `clangd --version`).
+2. Check that the current filetype matches the table above.
+3. Check for a root marker; opening a standalone file outside the expected
+   project layout can select a different root or prevent project-wide results.
+4. Run `:checkhealth vim.lsp` for active clients and configuration details.
+5. Inspect logs with `:LspLog` when a server starts but crashes or misbehaves.
+
+Multiple clients can attach to one buffer. Diagnostics, completion, and code
+actions may then come from different sources, so inspect the active clients
+before changing configuration.
+
+See `:help vim.lsp` for Neovim's API and `:help lspconfig` for plugin-specific
+server definitions.

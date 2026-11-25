@@ -18,6 +18,36 @@ git clone https://github.com/yangyushi/neovim-config-yy-2025.git %LOCALAPPDATA%\
 ```
 Use command `:Lazy` to inspect plugin status
 
+## Documentation
+
+The [documentation index](doc/README.md) links to task-oriented guides for
+complex plugins, with particular attention to hard-to-remember workflows and
+edge cases:
+
+- [Neogit](doc/neogit.md): partial staging, commit inspection, fixups, rebases,
+  cherry-picks, reverse/revert, stashes, and worktrees.
+- [Diffview](doc/diffview.md): revision syntax, file/line history, stash
+  inspection, index editing, and merge conflicts.
+- [Neo-tree](doc/neo-tree.md): filesystem, buffer, and Git sources.
+- [nvim-lspconfig](doc/nvim-lspconfig.md): server setup, navigation,
+  diagnostics, completion, and language-specific caveats.
+- [llama.vim](doc/llama-vim.md): local server setup, completion, instruction
+  edits, profiles, and troubleshooting.
+
+The index also includes a cheatsheet for smaller plugins and built-in mappings.
+
+The leader key is **Space**. Common entry points are:
+
+| Task | Mapping |
+|---|---|
+| Toggle the file tree | `<leader>t` |
+| Open Git status with Neogit | `<leader>g` |
+| Toggle the symbol outline | `<leader>a` |
+| Toggle undo history | `<leader>u` |
+| Toggle Copilot | `<F4>` |
+| Toggle local LLM completion | `<F3>` |
+| Compile and run the current file | `<F5>` |
+
 ## Optional Dependencies
 
 The configuration works out of the box. The optional tools below unlock additional features — install only what you need.
