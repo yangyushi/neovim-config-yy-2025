@@ -44,7 +44,6 @@ The leader key is **Space**. Common entry points are:
 | Open Git status with Neogit | `<leader>g` |
 | Toggle the symbol outline | `<leader>a` |
 | Toggle undo history | `<leader>u` |
-| Toggle Copilot | `<F4>` |
 | Toggle local LLM completion | `<F3>` |
 | Compile and run the current file | `<F5>` |
 

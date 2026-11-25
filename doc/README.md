@@ -35,13 +35,6 @@ Blame virtual text is enabled automatically. Useful commands are
 `:GitBlameCopyCommitURL`. `:GitBlameCopyPRURL` additionally requires an
 authenticated GitHub CLI (`gh`).
 
-### GitHub Copilot
-
-Copilot is disabled at every startup. Run `:Copilot setup` once to authenticate,
-then `<F4>` toggles suggestions and `<Tab>` accepts one in Insert mode. Use
-`:Copilot status` for troubleshooting. Avoid enabling Copilot and llama.vim at
-the same time because both use inline suggestions and Tab.
-
 ### indent-blankline.nvim
 
 Indent guides are automatic. `:IBLToggle` toggles all guides and

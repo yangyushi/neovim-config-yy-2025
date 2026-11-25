@@ -31,12 +31,8 @@ Run `:LlamaStatus` after loading the plugin to check model availability.
 
 ## Loading and enabling
 
-`<F3>` in Normal or Insert mode runs `:LlamaToggle`. The plugin is lazy-loaded
-by this key and defaults to enabled at load time, so the first press loads and
-then toggles it off. **Press `<F3>` again after the first load to enable it.**
-Later presses toggle normally.
-
-Explicit commands avoid that first-load ambiguity:
+The plugin loads at startup and is enabled by default. `<F3>` in Normal or
+Insert mode toggles it immediately. The equivalent commands are:
 
 ```vim
 :LlamaEnable
@@ -44,10 +40,28 @@ Explicit commands avoid that first-load ambiguity:
 :LlamaToggle
 ```
 
+## Statusline indicator
+
+The right side of the built-in statusline displays the live FIM state:
+
+| Indicator | Meaning |
+|---|---|
+| `FIM ON` | Automatic completion is enabled and the model is loaded |
+| `FIM READY` | A suggestion is available to accept |
+| `FIM LOADING` | The server is loading the configured model |
+| `FIM IDLE` | Enabled, but the configured model is not currently loaded |
+| `FIM MANUAL` | Automatic requests are off; `<leader>llf` still requests manually |
+| `FIM OFF` | llama.vim is disabled; press `<F3>` to enable it |
+| `FIM OFFLINE` | The configured llama.cpp server is unreachable |
+
+The model state refreshes every two seconds without blocking editing. Use
+`:LlamaStatus` for a more detailed server/model check.
+
 ## FIM completion
 
 In Insert mode, automatic suggestions appear as you move/type while auto-FIM is
-enabled.
+enabled. Inline inference metrics are disabled with `show_info = 0`; only the
+suggestion and the separate statusline state are displayed.
 
 | Key | Action |
 |---|---|
@@ -61,8 +75,8 @@ Use `:LlamaToggleAutoFim` to disable automatic requests while retaining manual
 completion with `<leader>llf`. This is useful on battery, with a remote server,
 or when cursor movement causes too many requests.
 
-Copilot also accepts inline suggestions with Tab. Keep only one AI completion
-provider enabled at a time; LSP completion has separate Ctrl-based mappings.
+Keep only one AI inline completion provider enabled at a time; LSP completion
+has separate Ctrl-based mappings.
 
 ## Instruction-based editing
 
@@ -78,9 +92,24 @@ accepting it as final.
 
 ## Multiple machines or models
 
+Machine-specific endpoints and model names belong in `lua/local/llama.lua`,
+which is ignored by Git. For example:
+
+```lua
+return {
+    endpoint_fim = "http://127.0.0.1:8012/infill",
+    endpoint_inst = "http://127.0.0.1:8012/v1/chat/completions",
+    model_fim = "my-router-model",
+    model_inst = "my-router-model",
+}
+```
+
+Omit `model_fim` and `model_inst` when the server does not require a model
+name. The statusline automatically follows the configured endpoint and model.
+
 Named profiles switch both FIM and instruction endpoints to another server.
-Following this repository's plugin-spec style, profile customization belongs in
-an `init` function so it runs before this lazy-loaded plugin:
+Profile customization belongs in an `init` function so it runs before the
+plugin loads:
 
 ```lua
 init = function()
@@ -109,8 +138,9 @@ service for private repositories.
 
 ## Performance and troubleshooting
 
-- **No suggestions:** run `:LlamaStatus`, verify port 8012, check `curl`, and
-  make sure the plugin is enabled after its first lazy load.
+- **No suggestions:** run `:LlamaStatus`, verify the configured server (port
+  8012 by default), and make sure the statusline does not show `FIM OFF` or
+  `FIM OFFLINE`.
 - **FIM works but instructions fail:** the chat model/endpoint is missing or
   incompatible; FIM and instruct capabilities are separate requirements.
 - **Slow responses:** use a smaller model/context, disable auto-FIM, or trigger
