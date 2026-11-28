@@ -5,6 +5,7 @@ return {
         local ok, local_config = pcall(require, "local.llama")
         vim.g.llama_config = vim.tbl_deep_extend("force", {
             show_info = 0,
+            auto_fim = false,
         }, ok and local_config or {})
         require("llama_status").setup()
     end,
