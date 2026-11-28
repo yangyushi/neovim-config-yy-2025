@@ -16,13 +16,15 @@ executable is installed and a project root can be identified.
 | Lua | `lua-language-server` | `.luarc.json`, `.luarc.jsonc`, `.git` |
 | Python | `pylsp` | `pyproject.toml`, `setup.py`, `requirements.txt`, `.git` |
 | Rust | `rust-analyzer` | `Cargo.toml`, `.git` |
-| JavaScript / TypeScript | `typescript-language-server` | nvim-lspconfig's `ts_ls` defaults |
+| JavaScript / TypeScript | `tsc` (TypeScript 7+) | package manager lockfile (e.g. `package-lock.json`, `pnpm-lock.yaml`), `.git` |
 | C# | `roslyn-language-server` | `.sln`, `.slnx`, `.csproj`, `.git` |
 
 For reliable C/C++ indexing, generate `compile_commands.json` in the project.
-For TypeScript, install both `typescript@6` and `typescript-language-server`;
-TypeScript 7's native implementation does not provide the expected
-`tsserver.js`.
+For TypeScript, install `typescript@7`; its native binary runs as an LSP
+server (`tsc --lsp --stdio`). nvim-lspconfig's `tsc` definition prefers each
+project's own `node_modules/.bin/tsc` and falls back to one on `$PATH`;
+projects pinned to TypeScript 6 or older are skipped, since their binary does
+not support `--lsp`.
 
 ## Navigation and refactoring
 

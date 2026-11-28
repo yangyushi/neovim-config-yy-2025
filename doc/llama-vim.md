@@ -31,8 +31,10 @@ Run `:LlamaStatus` after loading the plugin to check model availability.
 
 ## Loading and enabling
 
-The plugin loads at startup and is enabled by default. `<F3>` in Normal or
-Insert mode toggles it immediately. The equivalent commands are:
+The plugin loads at startup and is enabled by default, but automatic FIM
+requests are off (`auto_fim = false`), so the statusline starts in `FIM MANUAL`
+mode. `<F3>` in Normal or Insert mode toggles the plugin itself. The equivalent
+commands are:
 
 ```vim
 :LlamaEnable
@@ -59,9 +61,11 @@ The model state refreshes every two seconds without blocking editing. Use
 
 ## FIM completion
 
-In Insert mode, automatic suggestions appear as you move/type while auto-FIM is
-enabled. Inline inference metrics are disabled with `show_info = 0`; only the
-suggestion and the separate statusline state are displayed.
+Automatic suggestions only appear as you move/type in Insert mode when
+auto-FIM is enabled; by default it is off, so request completions manually with
+`<leader>llf` or enable automatic requests with `:LlamaToggleAutoFim`. Inline
+inference metrics are disabled with `show_info = 0`; only the suggestion and
+the separate statusline state are displayed.
 
 | Key | Action |
 |---|---|
@@ -71,9 +75,11 @@ suggestion and the separate statusline state are displayed.
 | `<leader>llf` | Manually request a completion |
 | `<C-L>` / `<C-H>` | Cycle cached next/previous completions |
 
-Use `:LlamaToggleAutoFim` to disable automatic requests while retaining manual
-completion with `<leader>llf`. This is useful on battery, with a remote server,
-or when cursor movement causes too many requests.
+Use `:LlamaToggleAutoFim` to enable automatic requests again for the session.
+Automatic requests are disabled by default because a small local model (around
+4B parameters) produces suggestions too weak to justify the per-keystroke
+cost. Keeping them off also helps on battery, with a remote server, or when
+cursor movement causes too many requests.
 
 Keep only one AI inline completion provider enabled at a time; LSP completion
 has separate Ctrl-based mappings.

@@ -59,15 +59,17 @@ The configuration works out of the box. The optional tools below unlock addition
 | [pylsp](https://github.com/python-lsp/python-lsp-server) | LSP for Python |
 | [lua-language-server](https://github.com/LuaLS/lua-language-server) | LSP for Lua |
 | [rust-analyzer](https://rust-analyzer.github.io/) | LSP for Rust |
-| [typescript-language-server](https://github.com/typescript-language-server/typescript-language-server) | LSP for JavaScript / TypeScript |
+| [typescript](https://www.typescriptlang.org/) (v7+) | LSP for JavaScript / TypeScript (native binary, `tsc --lsp`) |
 | [roslyn-language-server](https://github.com/dotnet/roslyn) | LSP for C# |
 | [pynvim](https://github.com/neovim/pynvim) | Python plugin provider |
 | [neovim (npm)](https://www.npmjs.com/package/neovim) | Node.js plugin provider |
 | [Nerd Font](https://www.nerdfonts.com/font-downloads) | icons in file-tree and status-line |
 
-> **Note:** `typescript-language-server` needs the TypeScript 6.x JavaScript
-> implementation. TypeScript 7 (the native Go port) no longer ships
-> `tsserver.js`, so install `typescript@6` alongside it.
+> **Note:** JavaScript / TypeScript language features come from TypeScript 7's
+> native compiler, which runs as an LSP server (`tsc --lsp --stdio`). Install
+> `typescript@7` globally, or rely on a project's own `node_modules/.bin/tsc`
+> when it is version 7 or newer. Projects on TypeScript 6 or older are not
+> served.
 
 ### Installing via package managers
 
@@ -75,7 +77,7 @@ The configuration works out of the box. The optional tools below unlock addition
 
 ```sh
 sudo apt install ripgrep luarocks clangd lua-language-server python3-pylsp python3-pynvim
-npm install -g neovim typescript@6 typescript-language-server
+npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
 ```
@@ -88,7 +90,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEA
 
 ```sh
 sudo pacman -S ripgrep luarocks clang lua-language-server python-lsp-server python-pynvim dotnet-sdk
-npm install -g neovim typescript@6 typescript-language-server
+npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
 ```
@@ -99,7 +101,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEA
 
 ```sh
 sudo dnf install ripgrep luarocks clang-tools-extra lua-language-server python3-pylsp python3-pynvim dotnet-sdk-9.0
-npm install -g neovim typescript@6 typescript-language-server
+npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
 ```
@@ -112,7 +114,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEA
 ```sh
 brew install ripgrep luarocks llvm lua-language-server dotnet
 pip3 install python-lsp-server pynvim
-npm install -g neovim typescript@6 typescript-language-server
+npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 brew install --cask font-fira-code-nerd-font
 ```
@@ -129,7 +131,7 @@ source ~/.zshrc
 ```powershell
 scoop install ripgrep luarocks llvm lua-language-server dotnet-sdk
 pip install python-lsp-server pynvim
-npm install -g neovim typescript@6 typescript-language-server
+npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 scoop bucket add nerd-fonts; scoop install FiraCode-NF
 ```
@@ -139,7 +141,7 @@ scoop bucket add nerd-fonts; scoop install FiraCode-NF
 ```powershell
 choco install ripgrep llvm lua-language-server dotnet-sdk
 pip install python-lsp-server pynvim
-npm install -g neovim typescript@6 typescript-language-server
+npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 winget install --id DEVCOM.FiraCodeNerdFont
 ```
