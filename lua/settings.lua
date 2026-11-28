@@ -19,6 +19,23 @@ vim.o.softtabstop = 4
 vim.o.foldmethod = "indent"
 vim.o.foldlevel = 99
 
+-- 2-space indentation for JS/TS and friends
+local web_indent_group = vim.api.nvim_create_augroup('WebIndent', { clear = true })
+vim.api.nvim_create_autocmd('FileType', {
+    group = web_indent_group,
+    pattern = {
+        'javascript', 'javascriptreact', 'javascript.jsx',
+        'typescript', 'typescriptreact', 'typescript.tsx',
+        'css', 'scss', 'less', 'html', 'vue', 'svelte'
+    },
+    callback = function()
+        vim.bo.tabstop = 2
+        vim.bo.shiftwidth = 2
+        vim.bo.softtabstop = 2
+        vim.bo.expandtab = true
+    end,
+})
+
 -- Highlighting
 vim.o.hlsearch = true
 vim.o.showmatch = true

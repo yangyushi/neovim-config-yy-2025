@@ -46,7 +46,7 @@ vim.lsp.config("roslyn_ls", {
 })
 
 
-vim.lsp.enable({ "clangd", "lua_ls", "rust_analyzer", "pylsp", "roslyn_ls", "ts_ls"})
+vim.lsp.enable({ "clangd", "lua_ls", "rust_analyzer", "pylsp", "roslyn_ls", "tsc"})
 
 vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(ev)
