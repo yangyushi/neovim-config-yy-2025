@@ -1,5 +1,10 @@
 vim.g.mapleader = ' '
 
+-- Disable unused remote plugin providers (no Perl/Ruby/Python plugins in use)
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_python3_provider = 0
+
 -- Allow project specific vimrc file
 vim.o.exrc = true
 vim.o.secure = true

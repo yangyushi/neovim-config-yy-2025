@@ -21,7 +21,7 @@ vim.lsp.config.rust_analyzer = {
 
 vim.lsp.config.pylsp = {
   cmd = { "pylsp" },
-  filetypes = { 'python' , 'py' },
+  filetypes = { 'python' },
   root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
   settings = {
       plugins = {

@@ -82,9 +82,11 @@ dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
 ```
 
-> **Note:** `lua-language-server` may not be available in older releases.
-> If `apt` cannot find it, grab a pre-built binary from the
-> [releases page](https://github.com/LuaLS/lua-language-server/releases) and place it on `$PATH`.
+> **Note:** `lua-language-server` is not packaged in Debian 13 (trixie), so
+> `apt install` fails there. Grab the pre-built tarball from the
+> [releases page](https://github.com/LuaLS/lua-language-server/releases),
+> extract it (e.g. to `~/.local/lib/lua-language-server`) and link
+> `bin/lua-language-server` onto `$PATH` (e.g. into `~/.local/bin`).
 
 #### Arch Linux
 
