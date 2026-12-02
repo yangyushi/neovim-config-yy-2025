@@ -31,8 +31,8 @@ edge cases:
 - [Neo-tree](doc/neo-tree.md): filesystem, buffer, and Git sources.
 - [nvim-lspconfig](doc/nvim-lspconfig.md): server setup, navigation,
   diagnostics, completion, and language-specific caveats.
-- [llama.vim](doc/llama-vim.md): local server setup, completion, instruction
-  edits, profiles, and troubleshooting.
+- [fzf-lua](doc/fzf-lua.md): file-name search, live content search, picker
+  actions, and filtering.
 
 The index also includes a cheatsheet for smaller plugins and built-in mappings.
 
@@ -41,19 +41,22 @@ The leader key is **Space**. Common entry points are:
 | Task | Mapping |
 |---|---|
 | Toggle the file tree | `<leader>t` |
+| Find files by name with fzf-lua | `<leader>f` |
+| Search file contents with fzf-lua | `<leader>x` |
 | Open Git status with Neogit | `<leader>g` |
 | Toggle the symbol outline | `<leader>a` |
 | Toggle undo history | `<leader>u` |
-| Toggle local LLM completion | `<F3>` |
 | Compile and run the current file | `<F5>` |
 
-## Optional Dependencies
+## External tools
 
-The configuration works out of the box. The optional tools below unlock additional features — install only what you need.
+The configuration loads without these tools. Install `fzf` and ripgrep for
+fzf-lua search, and only the language servers and providers you need.
 
 | Tool | What it enables |
 |---|---|
-| [ripgrep](https://github.com/BurntSushi/ripgrep) | full-text search in Telescope |
+| [fzf](https://github.com/junegunn/fzf) | required by fzf-lua for file and content search |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | full-text search with `<leader>x`; also used to list files when available |
 | [luarocks](https://luarocks.org/) | Lua-rock plugins via lazy.nvim |
 | [clangd](https://clangd.llvm.org/) | LSP for C / C++ |
 | [pylsp](https://github.com/python-lsp/python-lsp-server) | LSP for Python |
@@ -63,7 +66,7 @@ The configuration works out of the box. The optional tools below unlock addition
 | [roslyn-language-server](https://github.com/dotnet/roslyn) | LSP for C# |
 | [pynvim](https://github.com/neovim/pynvim) | Python plugin provider |
 | [neovim (npm)](https://www.npmjs.com/package/neovim) | Node.js plugin provider |
-| [Nerd Font](https://www.nerdfonts.com/font-downloads) | icons in file-tree and status-line |
+| [Nerd Font](https://www.nerdfonts.com/font-downloads) | icons in the file tree and fzf-lua |
 
 > **Note:** JavaScript / TypeScript language features come from TypeScript 7's
 > native compiler, which runs as an LSP server (`tsc --lsp --stdio`). Install
@@ -76,7 +79,7 @@ The configuration works out of the box. The optional tools below unlock addition
 #### Debian / Ubuntu
 
 ```sh
-sudo apt install ripgrep luarocks clangd lua-language-server python3-pylsp python3-pynvim
+sudo apt install fzf ripgrep luarocks clangd lua-language-server python3-pylsp python3-pynvim
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
@@ -91,7 +94,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEA
 #### Arch Linux
 
 ```sh
-sudo pacman -S ripgrep luarocks clang lua-language-server python-lsp-server python-pynvim dotnet-sdk
+sudo pacman -S fzf ripgrep luarocks clang lua-language-server python-lsp-server python-pynvim dotnet-sdk
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
@@ -102,7 +105,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEA
 #### Fedora
 
 ```sh
-sudo dnf install ripgrep luarocks clang-tools-extra lua-language-server python3-pylsp python3-pynvim dotnet-sdk-9.0
+sudo dnf install fzf ripgrep luarocks clang-tools-extra lua-language-server python3-pylsp python3-pynvim dotnet-sdk-9.0
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
@@ -114,7 +117,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEA
 #### macOS (Homebrew)
 
 ```sh
-brew install ripgrep luarocks llvm lua-language-server dotnet
+brew install fzf ripgrep luarocks llvm lua-language-server dotnet
 pip3 install python-lsp-server pynvim
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
@@ -131,7 +134,7 @@ source ~/.zshrc
 #### Windows (Scoop)
 
 ```powershell
-scoop install ripgrep luarocks llvm lua-language-server dotnet-sdk
+scoop install fzf ripgrep luarocks llvm lua-language-server dotnet-sdk
 pip install python-lsp-server pynvim
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
@@ -141,7 +144,7 @@ scoop bucket add nerd-fonts; scoop install FiraCode-NF
 `clangd` is bundled with `llvm`. If you use [Chocolatey](https://chocolatey.org/) instead:
 
 ```powershell
-choco install ripgrep llvm lua-language-server dotnet-sdk
+choco install fzf ripgrep llvm lua-language-server dotnet-sdk
 pip install python-lsp-server pynvim
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease

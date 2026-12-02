@@ -11,7 +11,14 @@ guides, including less common workflows and configuration-specific edge cases.
 | [Diffview](diffview.md) | Revision syntax, path filters, file/line history, stash inspection, index editing, merge conflicts |
 | [Neo-tree](neo-tree.md) | Filesystem, buffer and Git sources, custom mappings, file operations |
 | [nvim-lspconfig](nvim-lspconfig.md) | Server roots, navigation, diagnostics, completion, language-specific caveats |
-| [llama.vim](llama-vim.md) | llama.cpp setup, FIM, instruction edits, profiles, lazy-loading and endpoint issues |
+| [fzf-lua](fzf-lua.md) | File-name search, live content search, picker actions and filtering |
+
+## Completion
+
+LSP completion appears automatically where supported. `<Tab>` / `<S-Tab>`
+cycle through candidates and insert the selection, `<CR>` accepts a selected
+item, and `<Esc>` dismisses the menu before leaving Insert mode. See the
+[LSP guide](nvim-lspconfig.md#completion) for fuzzy matching and snippets.
 
 ## Smaller plugins
 

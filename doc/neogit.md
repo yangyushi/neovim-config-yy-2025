@@ -156,8 +156,9 @@ worktree still shares the repository's commits and refs.
 - Popup switches are remembered per project. Before destructive operations,
   inspect the enabled switches; old options such as `--force` may still be set.
   `:NeogitResetState` clears saved popup flags globally.
-- Neogit uses `vim.ui.select` here because no Telescope/fzf integration is
-  installed. This does not prevent normal log, branch, or commit selection.
+- fzf-lua is installed for file and content search, but Neogit is not
+  configured to use it for selection. Normal log, branch, and commit selection
+  continues to use Neogit's default interface.
 - The status buffer respects Git's `status.showUntrackedFiles` setting. If
   untracked files appear missing, inspect that Git setting before Neogit.
 - The full upstream reference is available with `:help neogit`.

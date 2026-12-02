@@ -67,14 +67,32 @@ and its checks must be available to `pylsp`.
 ## Completion
 
 Supported servers enable Neovim's built-in completion with automatic trigger.
+The menu contains LSP suggestions; there is no separate AI or buffer-word
+source in the automatic menu.
 
-- `<C-n>` / `<C-p>`: next/previous completion item.
-- `<C-y>`: accept the selected item.
-- `<C-e>`: cancel completion.
+| Key | Action |
+|---|---|
+| `<Tab>` / `<S-Tab>` | Select the next/previous item and insert it |
+| `<CR>` | Accept the selected item; insert a newline when no item is selected |
+| `<Esc>` | Dismiss the menu; press again to leave Insert mode |
+| `<C-n>` / `<C-p>` | Alternative next/previous selection |
+| `<C-e>` | Alternative way to cancel completion |
+| `<C-j>` / `<C-k>` | Jump forward/backward through active snippet placeholders |
 
-The configuration uses `noinsert` and `noselect`, so typing should not insert a
-candidate before you explicitly select and accept it. Tab is left to the AI
-completion plugins; use Ctrl keys for LSP completion to avoid that overlap.
+The `completeopt` setting uses `menu`, `menuone`, `noselect`, `popup`, and
+`fuzzy`. Nothing is selected when the menu opens, selecting an item inserts it,
+a documentation popup is shown when available, and fuzzy matching allows
+abbreviations such as `fb` to match `foo_bar`. Typing alone does not choose a
+candidate.
+
+LSP-provided snippets use Neovim's built-in `vim.snippet` support. Use
+`<C-j>` / `<C-k>` to move between their placeholders; there is no additional
+snippet collection or AI completion plugin.
+
+For words already present in a buffer that the language server does not
+suggest, type a prefix and invoke Vim's keyword completion with `<C-n>`.
+`<C-x><C-f>` opens file-path completion. These are manual sources rather than
+part of the automatic LSP menu.
 
 ## Formatting and code actions
 
