@@ -81,7 +81,7 @@ vim.diagnostic.config({ virtual_text = true })
 vim.o.winborder = 'rounded'
 
 -- Auto Completion
-vim.opt.completeopt = { "menu", "menuone", "noinsert", "noselect", "popup" }
+vim.opt.completeopt = { "menu", "menuone", "noselect", "popup", "fuzzy" }
 
 -- Setting Colourscheme
 vim.cmd.colorscheme("habamax")
