@@ -11,6 +11,17 @@ vim.o.secure = true
 
 -- Formatting
 vim.o.fileformat = 'unix'
+
+-- Always save files with LF (Linux) line endings, even when the file
+-- on disk was CRLF (dos)
+vim.api.nvim_create_autocmd('BufWritePre', {
+    group = vim.api.nvim_create_augroup('ForceUnixEol', { clear = true }),
+    callback = function()
+        if not vim.bo.binary then
+            vim.bo.fileformat = 'unix'
+        end
+    end,
+})
 vim.o.background = 'dark'
 vim.o.signcolumn = 'yes'
 
