@@ -15,7 +15,9 @@ vim.lsp.config.rust_analyzer = {
   filetypes = { "rust" },
   root_markers = { "Cargo.toml", ".git" },
   settings = {
+    ["rust-analyzer"] = {
       diagnostics = { enable = false },
+    },
   },
 }
 
@@ -24,6 +26,7 @@ vim.lsp.config.pylsp = {
   filetypes = { 'python' },
   root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
   settings = {
+    pylsp = {
       plugins = {
         pycodestyle = { enabled = false },
         pyflakes = { enabled = false },
@@ -33,6 +36,7 @@ vim.lsp.config.pylsp = {
           maxComplexity = 25,
         },
       },
+    },
   },
 }
 
