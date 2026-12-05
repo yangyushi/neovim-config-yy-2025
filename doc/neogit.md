@@ -42,8 +42,8 @@ Uppercase `P` is push; lowercase `p` is pull.
 3. For a finer selection, enter linewise Visual mode with `V`, select lines
    within a hunk, and press `s`.
 
-The same cursor/selection granularity applies to `u` and `x`. Be especially
-careful with `x`: on a section header its scope is the entire section.
+The same cursor/selection granularity applies to `u` and `x`. Be careful
+with `x`: on a section header its scope is the entire section.
 
 ## Create, amend, and fix up commits
 
@@ -92,7 +92,7 @@ Inside a commit buffer:
 `a` follows current worktree lines, not historical ones, so it can land in the
 wrong place after large changes or fail when the file no longer exists.
 
-## Reverse, revert, discard: they are different
+## Reverse, revert, and discard are different operations
 
 These similar operations have deliberately different scopes:
 

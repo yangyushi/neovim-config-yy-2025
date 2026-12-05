@@ -4,25 +4,24 @@ It's 2025 now and I finally decided to try something other than Vim.
 
 ## How to "install" it
 
-For Linux and macOS users, please execute the following commands
+On Linux and macOS, run:
 
 ```sh
 mkdir -p $HOME/.config
 git clone https://github.com/yangyushi/neovim-config-yy-2025.git $HOME/.config/nvim
 ```
 
-For windows users, please execute the following commands
+On Windows, run:
 
 ```sh
 git clone https://github.com/yangyushi/neovim-config-yy-2025.git %LOCALAPPDATA%\nvim
 ```
-Use command `:Lazy` to inspect plugin status
+Run `:Lazy` to inspect plugin status.
 
 ## Documentation
 
 The [documentation index](doc/README.md) links to task-oriented guides for
-complex plugins, with particular attention to hard-to-remember workflows and
-edge cases:
+complex plugins, focused on hard-to-remember workflows and edge cases:
 
 - [Neogit](doc/neogit.md): partial staging, commit inspection, fixups, rebases,
   cherry-picks, reverse/revert, stashes, and worktrees.

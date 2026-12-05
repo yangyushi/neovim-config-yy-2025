@@ -28,8 +28,8 @@ another source, so check `?` when unsure.
 | `q` | Close the tree |
 
 Neo-tree's `y`/`x` clipboard is for tree operations; it is not the system
-clipboard. File deletion and trash are different operations—`T` is the safer
-choice when available, and `u`/`U` can undo/restore supported trash actions.
+clipboard. File deletion and trash are different operations. `T` is the safer choice when
+available, and `u`/`U` can undo/restore supported trash actions.
 
 The configuration shows filtered and hidden items initially, follows the
 current file, and watches for external changes. `bind_to_cwd = false` means

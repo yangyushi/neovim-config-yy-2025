@@ -39,8 +39,8 @@ for the current session.
 
 Blame virtual text is enabled automatically. Useful commands are
 `:GitBlameToggle`, `:GitBlameCopySHA`, `:GitBlameOpenCommitURL`, and
-`:GitBlameCopyCommitURL`. `:GitBlameCopyPRURL` additionally requires an
-authenticated GitHub CLI (`gh`).
+`:GitBlameCopyCommitURL`. `:GitBlameCopyPRURL` also requires an authenticated
+GitHub CLI (`gh`).
 
 ### indent-blankline.nvim
 

@@ -35,7 +35,7 @@ all mappings for the current panel.
 :DiffviewOpen origin/main...HEAD
 ```
 
-The distinction between `commit` and `commit^!` matters: the former compares
+The distinction between `commit` and `commit^!` matters. The former compares
 your current files with that commit, while the latter shows just the changes
 introduced by that commit. For merge commits, `^!` and parent selection have
 additional Git semantics; inspect the result before assuming it is a simple

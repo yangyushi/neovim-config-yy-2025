@@ -59,7 +59,7 @@ Diagnostics appear as virtual text inline.
 - `:lua vim.diagnostic.setqflist()`: put diagnostics in the quickfix list when
   you want to navigate them as a list.
 
-Rust-analyzer diagnostics are deliberately disabled in `lua/config/lsp.lua`.
+Rust-analyzer diagnostics are disabled in `lua/config/lsp.lua`.
 For Python, `pycodestyle` and `pyflakes` are disabled while flake8 is enabled
 with a line-length limit of 80 and complexity limit of 25; the flake8 plugin
 and its checks must be available to `pylsp`.
