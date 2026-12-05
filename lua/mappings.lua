@@ -21,36 +21,8 @@ vim.keymap.set('n', '<leader>p', vim.lsp.buf.type_definition, opts)
 -- Turn off highlight with SPACE-n
 vim.keymap.set('n', '<leader>n', ':nohl<CR>', opts)
 
--- TAB cycles through completion items (inserts selection), S-TAB goes backwards
-vim.keymap.set('i', '<Tab>', function()
-    if vim.fn.pumvisible() == 1 then
-        return '<C-n>'
-    end
-    return '<Tab>'
-end, { noremap = true, expr = true, replace_keycodes = true })
-
-vim.keymap.set('i', '<S-Tab>', function()
-    if vim.fn.pumvisible() == 1 then
-        return '<C-p>'
-    end
-    return '<S-Tab>'
-end, { noremap = true, expr = true, replace_keycodes = true })
-
--- CR confirms the selected completion item, plain newline otherwise
-vim.keymap.set('i', '<CR>', function()
-    if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ 'selected' }).selected ~= -1 then
-        return '<C-y>'
-    end
-    return '<CR>'
-end, { noremap = true, expr = true, replace_keycodes = true })
-
--- Esc closes the popup first, exits insert mode otherwise
-vim.keymap.set('i', '<Esc>', function()
-    if vim.fn.pumvisible() == 1 then
-        return '<C-e>'
-    end
-    return '<Esc>'
-end, { noremap = true, expr = true, replace_keycodes = true })
+-- Completion popup keymaps (Tab/S-Tab/CR/Esc) are handled by blink.cmp
+-- (see lua/plugins/blink.lua)
 
 -- C-j / C-k jump between snippet placeholder stops
 vim.keymap.set({ 'i', 's' }, '<C-j>', function()

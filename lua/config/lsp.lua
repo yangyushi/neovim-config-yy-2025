@@ -52,11 +52,5 @@ vim.lsp.config("roslyn_ls", {
 
 vim.lsp.enable({ "clangd", "lua_ls", "rust_analyzer", "pylsp", "roslyn_ls", "tsc"})
 
-vim.api.nvim_create_autocmd('LspAttach', {
-  callback = function(ev)
-    local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    if client:supports_method('textDocument/completion') then
-      vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-    end
-  end,
-})
+-- Completion is handled by blink.cmp (see lua/plugins/blink.lua); the built-in
+-- vim.lsp.completion autotrigger is disabled to avoid two competing menus.
