@@ -66,22 +66,19 @@ and its checks must be available to `pylsp`.
 
 ## Completion
 
-Supported servers enable Neovim's built-in completion with automatic trigger.
-The menu contains LSP suggestions; there is no separate AI or buffer-word
-source in the automatic menu.
+Completion is provided by [blink.cmp](https://github.com/saghen/blink.cmp),
+configured in `lua/plugins/blink.lua`. The menu opens automatically while
+typing and merges LSP suggestions with file-path and buffer-word sources.
 
 | Key | Action |
 |---|---|
 | `<Tab>` / `<S-Tab>` | Select the next/previous item and insert it |
 | `<CR>` | Accept the selected item; insert a newline when no item is selected |
-| `<Esc>` | Dismiss the menu; press again to leave Insert mode |
-| `<C-n>` / `<C-p>` | Alternative next/previous selection |
-| `<C-e>` | Alternative way to cancel completion |
+| `<Esc>` | Accept the selected item (like `<CR>`); leave Insert mode when the menu is closed |
 | `<C-j>` / `<C-k>` | Jump forward/backward through active snippet placeholders |
 
-The `completeopt` setting uses `menu`, `menuone`, `noselect`, `popup`, and
-`fuzzy`. Nothing is selected when the menu opens, selecting an item inserts it,
-a documentation popup is shown when available, and fuzzy matching allows
+Nothing is selected when the menu opens, selecting an item inserts it, and a
+documentation popup is shown when available. Fuzzy matching allows
 abbreviations such as `fb` to match `foo_bar`. Typing alone does not choose a
 candidate.
 

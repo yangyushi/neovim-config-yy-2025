@@ -11,8 +11,9 @@ return {
       ["<S-Tab>"] = { "select_prev", "fallback" },
       -- CR confirms the selected item, plain newline otherwise
       ["<CR>"] = { "accept", "fallback" },
-      -- Esc closes the popup first, exits insert mode otherwise
-      ["<Esc>"] = { "cancel", "fallback" },
+      -- Esc confirms the selected item first (same as CR), exits insert
+      -- mode if the popup is not open
+      ["<Esc>"] = { "accept", "fallback" },
     },
     completion = {
       menu = { auto_show = true },

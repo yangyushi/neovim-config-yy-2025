@@ -16,8 +16,9 @@ guides, including less common workflows and configuration-specific edge cases.
 ## Completion
 
 LSP completion appears automatically where supported. `<Tab>` / `<S-Tab>`
-cycle through candidates and insert the selection, `<CR>` accepts a selected
-item, and `<Esc>` dismisses the menu before leaving Insert mode. See the
+cycle through candidates and insert the selection, and both `<CR>` and `<Esc>`
+accept a selected item (`<Esc>` still leaves Insert mode when the menu is
+closed). See the
 [LSP guide](nvim-lspconfig.md#completion) for fuzzy matching and snippets.
 
 ## Smaller plugins
