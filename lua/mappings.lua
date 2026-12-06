@@ -85,10 +85,11 @@ vim.keymap.set(
     opts
 )
 
--- use SPACE + d to print out diagnostic messages in a floating window
+-- use SPACE + D to print out diagnostic messages in a floating window
+-- (<leader>d is LSP declaration, set above)
 vim.keymap.set(
     'n',
-    '<leader>d',
+    '<leader>D',
     vim.diagnostic.open_float,
     opts
 )
