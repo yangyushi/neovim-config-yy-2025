@@ -23,6 +23,8 @@ Run `:Lazy` to inspect plugin status.
 The [documentation index](doc/README.md) links to task-oriented guides for
 complex plugins, focused on hard-to-remember workflows and edge cases:
 
+- [nvim-dap](doc/nvim-dap.md): debug adapters, breakpoints, stepping, and
+  expression evaluation.
 - [Neo-tree](doc/neo-tree.md): filesystem, buffer, and Git sources.
 - [nvim-lspconfig](doc/nvim-lspconfig.md): server setup, navigation,
   diagnostics, completion, and language-specific caveats.
@@ -38,6 +40,9 @@ The leader key is **Space**. Common entry points are:
 | Toggle the file tree | `<leader>t` |
 | Find files by name with fzf-lua | `<leader>f` |
 | Search file contents with fzf-lua | `<leader>g` |
+| Start/continue debugging | `<F6>` |
+| Toggle a breakpoint | `<F9>` |
+| Terminate a debug session | `<leader>x` |
 | Toggle the symbol outline | `<leader>a` |
 | Toggle undo history | `<leader>u` |
 | Compile and run the current file | `<F5>` |
@@ -51,6 +56,7 @@ fzf-lua search, and only the language servers and providers you need.
 |---|---|
 | [fzf](https://github.com/junegunn/fzf) | required by fzf-lua for file and content search |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | full-text search with `<leader>g`; also used to list files when available |
+| debug adapters | optional; install with `scripts/install-debug-adapters.sh` (see [doc/nvim-dap.md](doc/nvim-dap.md)) |
 | [luarocks](https://luarocks.org/) | Lua-rock plugins via lazy.nvim |
 | [clangd](https://clangd.llvm.org/) | LSP for C / C++ |
 | [pylsp](https://github.com/python-lsp/python-lsp-server) | LSP for Python |

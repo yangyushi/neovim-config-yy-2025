@@ -7,6 +7,7 @@ guides, including less common workflows and configuration-specific edge cases.
 
 | Guide | Topics |
 |---|---|
+| [nvim-dap](nvim-dap.md) | Debug adapters, breakpoints, stepping, expression evaluation |
 | [Neo-tree](neo-tree.md) | Filesystem, buffer and Git sources, custom mappings, file operations |
 | [nvim-lspconfig](nvim-lspconfig.md) | Server roots, navigation, diagnostics, completion, language-specific caveats |
 | [fzf-lua](fzf-lua.md) | File-name search, live content search, picker actions and filtering |
