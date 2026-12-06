@@ -7,8 +7,6 @@ guides, including less common workflows and configuration-specific edge cases.
 
 | Guide | Topics |
 |---|---|
-| [Neogit](neogit.md) | Partial staging, commit inspection, fixups, rebases, cherry-picks, reverse/revert, stashes, worktrees |
-| [Diffview](diffview.md) | Revision syntax, path filters, file/line history, stash inspection, index editing, merge conflicts |
 | [Neo-tree](neo-tree.md) | Filesystem, buffer and Git sources, custom mappings, file operations |
 | [nvim-lspconfig](nvim-lspconfig.md) | Server roots, navigation, diagnostics, completion, language-specific caveats |
 | [fzf-lua](fzf-lua.md) | File-name search, live content search, picker actions and filtering |

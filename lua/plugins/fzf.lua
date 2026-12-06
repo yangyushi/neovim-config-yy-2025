@@ -10,7 +10,7 @@ return {
             desc = "Fuzzy find files",
         },
         {
-            "<leader>x",
+            "<leader>g",
             function() require("fzf-lua").live_grep() end,
             mode = { "n" },
             desc = "Live grep file contents",

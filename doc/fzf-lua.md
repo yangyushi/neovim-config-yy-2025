@@ -14,7 +14,7 @@ to list files when available. File listing prefers `fd`, then `rg`, then
 | Mapping | Action |
 |---|---|
 | `<leader>f` | Fuzzy-find files by name |
-| `<leader>x` | Search file contents with live grep |
+| `<leader>g` | Search file contents with live grep |
 
 The leader key is **Space**. Both commands run from the current working
 directory; this configuration enables `autochdir`, so that normally follows
@@ -42,7 +42,7 @@ These picker mappings are local to fzf-lua; the insert-mode completion
 
 ## Filter live grep
 
-With `<leader>x`, results update as the search text changes. Append ` -- `
+With `<leader>g`, results update as the search text changes. Append ` -- `
 and a glob to restrict the search, for example:
 
 ```text

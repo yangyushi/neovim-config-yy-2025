@@ -23,10 +23,6 @@ Run `:Lazy` to inspect plugin status.
 The [documentation index](doc/README.md) links to task-oriented guides for
 complex plugins, focused on hard-to-remember workflows and edge cases:
 
-- [Neogit](doc/neogit.md): partial staging, commit inspection, fixups, rebases,
-  cherry-picks, reverse/revert, stashes, and worktrees.
-- [Diffview](doc/diffview.md): revision syntax, file/line history, stash
-  inspection, index editing, and merge conflicts.
 - [Neo-tree](doc/neo-tree.md): filesystem, buffer, and Git sources.
 - [nvim-lspconfig](doc/nvim-lspconfig.md): server setup, navigation,
   diagnostics, completion, and language-specific caveats.
@@ -41,8 +37,7 @@ The leader key is **Space**. Common entry points are:
 |---|---|
 | Toggle the file tree | `<leader>t` |
 | Find files by name with fzf-lua | `<leader>f` |
-| Search file contents with fzf-lua | `<leader>x` |
-| Open Git status with Neogit | `<leader>g` |
+| Search file contents with fzf-lua | `<leader>g` |
 | Toggle the symbol outline | `<leader>a` |
 | Toggle undo history | `<leader>u` |
 | Compile and run the current file | `<F5>` |
@@ -55,7 +50,7 @@ fzf-lua search, and only the language servers and providers you need.
 | Tool | What it enables |
 |---|---|
 | [fzf](https://github.com/junegunn/fzf) | required by fzf-lua for file and content search |
-| [ripgrep](https://github.com/BurntSushi/ripgrep) | full-text search with `<leader>x`; also used to list files when available |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | full-text search with `<leader>g`; also used to list files when available |
 | [luarocks](https://luarocks.org/) | Lua-rock plugins via lazy.nvim |
 | [clangd](https://clangd.llvm.org/) | LSP for C / C++ |
 | [pylsp](https://github.com/python-lsp/python-lsp-server) | LSP for Python |
