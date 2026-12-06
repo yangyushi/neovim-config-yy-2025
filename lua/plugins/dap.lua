@@ -16,6 +16,11 @@
 --   <S-F11> step out
 --   <leader>K  evaluate expression under cursor (visual: selection)
 --   <leader>x  terminate session
+--
+-- Leader alternatives (muscle-memory experiment; F-keys above still work):
+--   <leader>b  toggle breakpoint    <leader>B  conditional breakpoint
+--   <leader>O  step over            <leader>I  step into
+--   <leader>U  step out (up the call stack)
 
 local js_debug = vim.fn.expand("~/.local/share/js-debug/src/dapDebugServer.js")
 local codelldb = vim.fn.expand("~/.local/share/codelldb/extension/adapter/codelldb")
@@ -46,6 +51,11 @@ return {
         { "<F10>", function() require("dap").step_over() end, desc = "Debug: step over" },
         { "<F11>", function() require("dap").step_into() end, desc = "Debug: step into" },
         { "<S-F11>", function() require("dap").step_out() end, desc = "Debug: step out" },
+        { "<leader>b", function() require("dap").toggle_breakpoint() end, desc = "Debug: toggle breakpoint" },
+        { "<leader>B", function() require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: ")) end, desc = "Debug: conditional breakpoint" },
+        { "<leader>O", function() require("dap").step_over() end, desc = "Debug: step over" },
+        { "<leader>I", function() require("dap").step_into() end, desc = "Debug: step into" },
+        { "<leader>U", function() require("dap").step_out() end, desc = "Debug: step out" },
         { "<leader>K", function() require("dap.ui.widgets").hover() end, mode = { "n", "v" }, desc = "Debug: evaluate expression" },
         { "<leader>x", function() require("dap").terminate() end, desc = "Debug: terminate" },
     },

@@ -41,6 +41,17 @@ skipped pip install cannot produce a broken debug session.
 | `<leader>K` | Evaluate expression under cursor (visual: selection) |
 | `<leader>x` | Terminate session |
 
+Every stepping/breakpoint key also has a `<leader>` alternative; both sets
+work, so you can mix freely:
+
+| Key | Action |
+|---|---|
+| `<leader>b` | Toggle breakpoint |
+| `<leader>B` | Conditional breakpoint (prompts for a condition) |
+| `<leader>O` | Step over |
+| `<leader>I` | Step into |
+| `<leader>U` | Step out (up the call stack) |
+
 A session starts on the first configuration for the buffer's filetype; there
 is one launch configuration per language, so `<F6>` is usually all you need.
 Breakpoints appear as `●` in the sign column.

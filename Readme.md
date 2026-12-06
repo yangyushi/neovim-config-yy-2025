@@ -41,7 +41,7 @@ The leader key is **Space**. Common entry points are:
 | Find files by name with fzf-lua | `<leader>f` |
 | Search file contents with fzf-lua | `<leader>g` |
 | Start/continue debugging | `<F6>` |
-| Toggle a breakpoint | `<F9>` |
+| Toggle a breakpoint | `<F9>` or `<leader>b` |
 | Terminate a debug session | `<leader>x` |
 | Toggle the symbol outline | `<leader>a` |
 | Toggle undo history | `<leader>u` |
