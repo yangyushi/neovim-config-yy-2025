@@ -68,10 +68,11 @@ then
     vim.g.clipboard = 'osc52'  -- use OSC52 when running remotely in a terminal.
 end
 
--- On WSL, pin the clipboard provider. Otherwise Neovim autodetects it by
--- probing several missing tools, and each failed executable() check scans
--- the slow /mnt/c Windows PATH entries (~3.5s startup penalty).
-if vim.fn.has('wsl') == 1 and vim.fn.executable('win32yank.exe') == 1 then
+-- On WSL, pin the clipboard provider. The check uses fs_stat() on the fixed
+-- install path instead of executable(), which would scan the slow /mnt/c
+-- Windows PATH entries at every startup (~100ms penalty).
+local win32yank = '/mnt/c/Program Files/Neovim/bin/win32yank.exe'
+if vim.fn.has('wsl') == 1 and vim.uv.fs_stat(win32yank) then
     vim.g.clipboard = 'win32yank'
 end
 
