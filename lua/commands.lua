@@ -139,7 +139,8 @@ end
 ---@param argv string[]
 ---@param cwd string?
 ---@param on_exit fun(code: integer)|nil
----@return integer?
+---@return integer? job
+---@return integer? buf
 local function run_in_terminal(argv, cwd, on_exit)
     vim.cmd(
         ('botright %dnew'):format(M.config.terminal_height)
@@ -183,7 +184,7 @@ local function run_in_terminal(argv, cwd, on_exit)
 
     vim.cmd('startinsert')
 
-    return job
+    return job, buf
 end
 
 -------------------------------------------------------------------------------
@@ -294,6 +295,75 @@ local function java_class_info(src_dir, src_stem)
     end
 
     return package .. '.' .. src_stem, classpath
+end
+
+-------------------------------------------------------------------------------
+-- HTML preview
+-------------------------------------------------------------------------------
+
+---@class HtmlServer
+---@field job integer
+---@field buf integer
+---@field port integer
+---@field started integer
+
+---Running preview servers, keyed by serve-root path.
+---@type table<string, HtmlServer>
+local html_servers = {}
+
+---Ask the OS for a free TCP port.
+---
+---@return integer?
+local function find_free_port()
+    local tcp = vim.uv.new_tcp()
+    local ok, err = tcp:bind('127.0.0.1', 0)
+
+    if not ok then
+        tcp:close()
+
+        vim.notify(
+            'Unable to allocate a free port: ' .. tostring(err),
+            vim.log.levels.ERROR,
+            { title = 'Runner' }
+        )
+
+        return nil
+    end
+
+    local port = tcp:getsockname().port
+    tcp:close()
+
+    return port
+end
+
+---Percent-encode a URL path. Non-ASCII bytes of UTF-8 text are
+---encoded individually, which yields valid UTF-8 percent-encoding.
+---
+---@param path string
+---@return string
+local function url_encode_path(path)
+    return (path:gsub('[^%w%-%._~/]', function(c)
+        return string.format('%%%02X', c:byte())
+    end))
+end
+
+---The serve root is the nearest ancestor directory (inclusive)
+---containing an index.html, falling back to the file's own directory.
+---
+---@param src_dir string
+---@return string
+local function find_html_root(src_dir)
+    local index = vim.fs.find('index.html', {
+        path = src_dir,
+        upward = true,
+        type = 'file',
+    })[1]
+
+    if index then
+        return vim.fs.dirname(index)
+    end
+
+    return src_dir
 end
 
 -------------------------------------------------------------------------------
@@ -687,6 +757,120 @@ function M.compile_and_run()
                 end
             end
         )
+
+        return
+    end
+
+    ---------------------------------------------------------------------------
+    -- HTML
+    ---------------------------------------------------------------------------
+
+    if ft == 'html' then
+        local root = find_html_root(src_dir)
+        local rel = url_encode_path(
+            src:sub(#root + 2):gsub('\\', '/')
+        )
+
+        local entry = html_servers[root]
+
+        if entry then
+            -- Server already running: surface its terminal and
+            -- echo the URL so it stays one click away.
+            local win = vim.fn.bufwinid(entry.buf)
+
+            if win == -1 then
+                vim.cmd(
+                    ('botright %dsplit'):format(
+                        M.config.terminal_height
+                    )
+                )
+                vim.api.nvim_win_set_buf(0, entry.buf)
+            else
+                vim.api.nvim_set_current_win(win)
+            end
+
+            vim.api.nvim_echo({
+                {
+                    ('Serving → http://localhost:%d/%s'):format(
+                        entry.port,
+                        rel
+                    ),
+                    'Underlined',
+                },
+            }, false, {})
+
+            return
+        end
+
+        local python = find_executable(
+            is_windows
+                and { 'python', 'python3', 'py' }
+                or { 'python3', 'python' }
+        )
+
+        if not python then
+            return
+        end
+
+        local port = find_free_port()
+
+        if not port then
+            return
+        end
+
+        -- A shell-free, cross-platform launcher: print the exact page
+        -- URL (the terminal makes it clickable), then serve forever.
+        local script = table.concat({
+            'import sys,functools,http.server as h;',
+            "print('Serving HTML preview at "
+                .. 'http://localhost:%s/%s'
+                .. "' % (sys.argv[2], sys.argv[3]), flush=True);",
+            "h.ThreadingHTTPServer(('127.0.0.1', int(sys.argv[2])), "
+                .. 'functools.partial(h.SimpleHTTPRequestHandler, '
+                .. 'directory=sys.argv[1])).serve_forever()',
+        })
+
+        local new_entry = {
+            buf = -1,
+            job = -1,
+            port = port,
+            started = vim.uv.hrtime(),
+        }
+
+        html_servers[root] = new_entry
+
+        local job, buf = run_in_terminal(
+            { python, '-c', script, root, tostring(port), rel },
+            root,
+            function(code)
+                if html_servers[root] == new_entry then
+                    html_servers[root] = nil
+                end
+
+                -- Exit code 1 means Python itself failed (e.g. the
+                -- port was grabbed in the race window); the traceback
+                -- is visible in the terminal buffer. Signal exits
+                -- (>= 128) are just the user closing the window.
+                local elapsed = vim.uv.hrtime() - new_entry.started
+
+                if code == 1 and elapsed < 3e9 then
+                    vim.notify(
+                        ('HTML server exited immediately (code %d); '
+                            .. 'see the terminal buffer'):format(code),
+                        vim.log.levels.ERROR,
+                        { title = 'Runner' }
+                    )
+                end
+            end
+        )
+
+        if not job then
+            html_servers[root] = nil
+            return
+        end
+
+        new_entry.job = job
+        new_entry.buf = buf
 
         return
     end

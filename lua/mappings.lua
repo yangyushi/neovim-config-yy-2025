@@ -58,6 +58,18 @@ vim.keymap.set('n', '<D-r>', commands.compile_and_run, opts)
 vim.keymap.set('n', '<C-r>', commands.compile_and_run, opts)
 vim.keymap.set('n', '<F5>',  commands.compile_and_run, opts)
 
+-- Terminal mode: double-Esc leaves terminal-insert (single Esc still
+-- reaches the program), C-w hjkl hops to another window directly
+vim.keymap.set('t', '<Esc><Esc>', [[<C-\><C-n>]], opts)
+for _, key in ipairs({ 'h', 'j', 'k', 'l' }) do
+    vim.keymap.set(
+        't',
+        '<C-w>' .. key,
+        [[<C-\><C-n><C-w>]] .. key,
+        opts
+    )
+end
+
 -- ensure move to next search makes cursor in the center and open folds
 vim.keymap.set('n', 'n', 'nzzzv', opts)
 vim.keymap.set('n', 'N', 'Nzzzv', opts)
