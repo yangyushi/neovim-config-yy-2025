@@ -21,20 +21,34 @@ vim.lsp.config.rust_analyzer = {
   },
 }
 
-vim.lsp.config.pylsp = {
-  cmd = { "pylsp" },
-  filetypes = { 'python' },
+-- Fast, real-time linting (replaces flake8). Rust-based, checks as you type.
+vim.lsp.config.ruff = {
+  cmd = { "ruff", "server" },
+  filetypes = { "python" },
+  root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+  init_options = {
+    settings = {
+      lineLength = 80,
+      lint = {
+        -- E/W (pycodestyle), F (pyflakes), I (isort), C90 (mccabe complexity)
+        select = { "E", "W", "F", "I", "C90" },
+        mccabe = { maxComplexity = 25 },
+      },
+    },
+  },
+}
+
+-- Incremental type checking (replaces mypy). Reports as you type.
+vim.lsp.config.basedpyright = {
+  cmd = { "basedpyright-langserver", "--stdio" },
+  filetypes = { "python" },
   root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
   settings = {
-    pylsp = {
-      plugins = {
-        pycodestyle = { enabled = false },
-        pyflakes = { enabled = false },
-        flake8 = {
-          enabled = true,
-          maxLineLength = 80,
-          maxComplexity = 25,
-        },
+    basedpyright = {
+      analysis = {
+        typeCheckingMode = "standard", -- off | basic | standard | strict
+        autoImportCompletions = true,
+        diagnosticsMode = "workspace",
       },
     },
   },
@@ -50,7 +64,7 @@ vim.lsp.config("roslyn_ls", {
 })
 
 
-vim.lsp.enable({ "clangd", "lua_ls", "rust_analyzer", "pylsp", "roslyn_ls", "tsc"})
+vim.lsp.enable({ "clangd", "lua_ls", "rust_analyzer", "ruff", "basedpyright", "roslyn_ls", "tsc"})
 
 -- Completion is handled by blink.cmp (see lua/plugins/blink.lua); the built-in
 -- vim.lsp.completion autotrigger is disabled to avoid two competing menus.
