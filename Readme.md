@@ -59,7 +59,8 @@ fzf-lua search, and only the language servers and providers you need.
 | debug adapters | optional; install with `scripts/install-debug-adapters.sh` (see [doc/nvim-dap.md](doc/nvim-dap.md)) |
 | [luarocks](https://luarocks.org/) | Lua-rock plugins via lazy.nvim |
 | [clangd](https://clangd.llvm.org/) | LSP for C / C++ |
-| [pylsp](https://github.com/python-lsp/python-lsp-server) | LSP for Python |
+| [ruff](https://docs.astral.sh/ruff/) | linting and formatting for Python (LSP) |
+| [basedpyright](https://docs.basedpyright.com/) | type checking and language features for Python (LSP) |
 | [lua-language-server](https://github.com/LuaLS/lua-language-server) | LSP for Lua |
 | [rust-analyzer](https://rust-analyzer.github.io/) | LSP for Rust |
 | [typescript](https://www.typescriptlang.org/) (v7+) | LSP for JavaScript / TypeScript (native binary, `tsc --lsp`) |
@@ -79,7 +80,8 @@ fzf-lua search, and only the language servers and providers you need.
 #### Debian / Ubuntu
 
 ```sh
-sudo apt install fzf ripgrep luarocks clangd lua-language-server python3-pylsp python3-pynvim
+sudo apt install fzf ripgrep luarocks clangd lua-language-server python3-pynvim pipx
+pipx install ruff basedpyright
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
@@ -94,18 +96,19 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEA
 #### Arch Linux
 
 ```sh
-sudo pacman -S fzf ripgrep luarocks clang lua-language-server python-lsp-server python-pynvim dotnet-sdk
+sudo pacman -S fzf ripgrep luarocks clang lua-language-server ruff basedpyright python-pynvim dotnet-sdk
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
 ```
 
-(`clang` ships `clangd`; `python-lsp-server` provides the `pylsp` executable.)
+(`clang` ships `clangd`.)
 
 #### Fedora
 
 ```sh
-sudo dnf install fzf ripgrep luarocks clang-tools-extra lua-language-server python3-pylsp python3-pynvim dotnet-sdk-9.0
+sudo dnf install fzf ripgrep luarocks clang-tools-extra lua-language-server ruff python3-pynvim dotnet-sdk-9.0
+pip3 install basedpyright
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEAD/install.sh)" -- FiraCode
@@ -117,8 +120,8 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/HEA
 #### macOS (Homebrew)
 
 ```sh
-brew install fzf ripgrep luarocks llvm lua-language-server dotnet
-pip3 install python-lsp-server pynvim
+brew install fzf ripgrep luarocks llvm lua-language-server ruff basedpyright dotnet
+pip3 install pynvim
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 brew install --cask font-fira-code-nerd-font
@@ -135,7 +138,7 @@ source ~/.zshrc
 
 ```powershell
 scoop install fzf ripgrep luarocks llvm lua-language-server dotnet-sdk
-pip install python-lsp-server pynvim
+pip install ruff basedpyright pynvim
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 scoop bucket add nerd-fonts; scoop install FiraCode-NF
@@ -145,7 +148,7 @@ scoop bucket add nerd-fonts; scoop install FiraCode-NF
 
 ```powershell
 choco install fzf ripgrep llvm lua-language-server dotnet-sdk
-pip install python-lsp-server pynvim
+pip install ruff basedpyright pynvim
 npm install -g neovim typescript@7
 dotnet tool install --global roslyn-language-server --prerelease
 winget install --id DEVCOM.FiraCodeNerdFont

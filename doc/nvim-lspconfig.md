@@ -14,7 +14,8 @@ executable is installed and a project root can be identified.
 |---|---|---|
 | C / C++ | `clangd` | `compile_commands.json`, `compile_flags.txt`, `Makefile`, `.git` |
 | Lua | `lua-language-server` | `.luarc.json`, `.luarc.jsonc`, `.git` |
-| Python | `pylsp` | `pyproject.toml`, `setup.py`, `requirements.txt`, `.git` |
+| Python (lint / format) | `ruff` | `pyproject.toml`, `ruff.toml`, `.ruff.toml`, `.git` |
+| Python (types / navigation) | `basedpyright-langserver` | `pyproject.toml`, `setup.py`, `requirements.txt`, `.git` |
 | Rust | `rust-analyzer` | `Cargo.toml`, `.git` |
 | JavaScript / TypeScript | `tsc` (TypeScript 7+) | package manager lockfile (e.g. `package-lock.json`, `pnpm-lock.yaml`), `.git` |
 | C# | `roslyn-language-server` | `.sln`, `.slnx`, `.csproj`, `.git` |
@@ -60,9 +61,11 @@ Diagnostics appear as virtual text inline.
   you want to navigate them as a list.
 
 Rust-analyzer diagnostics are disabled in `lua/config/lsp.lua`.
-For Python, `pycodestyle` and `pyflakes` are disabled while flake8 is enabled
-with a line-length limit of 80 and complexity limit of 25; the flake8 plugin
-and its checks must be available to `pylsp`.
+Python diagnostics come from two servers, both incremental and updated as you
+type: `ruff` reports lint issues (pycodestyle, pyflakes, import sorting, and
+mccabe complexity, with a line-length limit of 80 and a complexity limit of
+25), and `basedpyright` reports type errors at the `standard` checking level.
+Install the `ruff` and `basedpyright` Python packages to get both.
 
 ## Completion
 
