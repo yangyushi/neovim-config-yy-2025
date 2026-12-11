@@ -12,9 +12,11 @@ return {
   },
   opts = {
     sources = { "filesystem", "buffers", "git_status" },
-    -- Classic NERDTree behavior: close the tree (and quit Vim) when it's
-    -- the last window left in the tab
-    close_if_last_window = true,
+    -- Keep the tree alive when every other window in the tab is closed.
+    -- With true, quitting a file opened from the tree leaves Neo-tree as the
+    -- last window, so it closes itself and runs `q!`, killing Neovim.
+    -- Quitting the tree itself (q) still quits Vim when it is the last window.
+    close_if_last_window = false,
     open_files_do_not_replace_types = { "terminal", "Trouble", "trouble", "qf", "Outline" },
     default_component_configs = {
       container = {
@@ -62,6 +64,35 @@ return {
         event = "neo_tree_window_after_open",
         handler = function(args)
           vim.wo[args.winid].winfixwidth = true
+        end,
+      },
+      {
+        -- `close_if_last_window = false` above stops a file close from
+        -- killing Neovim, but it also means Vim refuses to close the tree
+        -- when it is the only window, leaving an empty one behind. Restore
+        -- the NERDTree behavior here instead: closing the tree as the last
+        -- window quits Vim (`:quit`, so modified buffers still block it).
+        event = "neo_tree_window_after_close",
+        handler = function(args)
+          if args.position == "current" then
+            return
+          end
+          -- The window is only really gone if Vim closed it; when the tree
+          -- is the last window the close is refused (E444) and the winid
+          -- stays valid.
+          if not args.winid or not vim.api.nvim_win_is_valid(args.winid) then
+            return
+          end
+          local tabid = args.tabid
+          if not tabid or not vim.api.nvim_tabpage_is_valid(tabid) then
+            tabid = vim.api.nvim_get_current_tabpage()
+          end
+          if #vim.api.nvim_tabpage_list_wins(tabid) ~= 1 then
+            return
+          end
+          vim.schedule(function()
+            pcall(vim.cmd, "quit")
+          end)
         end,
       },
     },

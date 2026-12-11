@@ -36,6 +36,12 @@ current file, and watches for external changes. `bind_to_cwd = false` means
 Neo-tree does not automatically rebind its root whenever Neovim's directory
 changes (notable because `autochdir` is enabled).
 
+`close_if_last_window = false`: closing a file with `:q` leaves Neo-tree open
+as the last window, so quitting a file returns you to the tree instead of
+exiting Neovim. Closing the tree itself when it is the last window (the `q`
+mapping or `:Neotree close`) still quits Neovim, through a
+`neo_tree_window_after_close` handler in the plugin spec.
+
 ## Buffers source
 
 Switch sources with `<` / `>` until the buffer list appears. `<CR>` opens the
