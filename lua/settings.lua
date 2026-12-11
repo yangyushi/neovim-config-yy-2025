@@ -32,8 +32,19 @@ vim.o.smarttab = true
 vim.o.tabstop = 4
 vim.o.shiftwidth = 4
 vim.o.softtabstop = 4
-vim.o.foldmethod = "indent"
+vim.o.foldmethod = "expr"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.o.foldlevel = 99
+
+-- Fall back to indent folding for buffers without a treesitter parser
+vim.api.nvim_create_autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('FoldFallback', { clear = true }),
+    callback = function(ev)
+        if not pcall(vim.treesitter.get_parser, ev.buf) then
+            vim.wo[ev.buf][0].foldmethod = "indent"
+        end
+    end,
+})
 
 -- 2-space indentation for JS/TS and friends
 local web_indent_group = vim.api.nvim_create_augroup('WebIndent', { clear = true })
