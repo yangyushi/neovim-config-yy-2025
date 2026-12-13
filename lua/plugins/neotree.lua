@@ -1,3 +1,19 @@
+-- Neo-tree cannot close Vim's last window, so when the tree is the only
+-- window left in a tab, "closing" it (`q`, <leader>t, `:Neotree close|toggle`)
+-- would either quit Neovim or leave an empty [No Name] window behind. Treat
+-- those closes as no-ops instead and keep the tree on screen.
+local tree_is_only_window = function()
+  local normal_wins = {}
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    -- Empty `relative` means a regular window, not a float/popup.
+    if vim.api.nvim_win_get_config(win).relative == "" then
+      normal_wins[#normal_wins + 1] = win
+    end
+  end
+  return #normal_wins == 1
+    and vim.bo[vim.api.nvim_win_get_buf(normal_wins[1])].filetype == "neo-tree"
+end
+
 return {
   "nvim-neo-tree/neo-tree.nvim",
   branch = "v3.x",
@@ -10,12 +26,28 @@ return {
   keys = {
     { "<leader>t", "<cmd>Neotree toggle<cr>", desc = "NeoTree" },
   },
+  config = function(_, opts)
+    require("neo-tree").setup(opts)
+    -- Re-create `:Neotree` so <leader>t and `:Neotree close` get the same
+    -- "never close the last window" guard as the `q` mapping below.
+    local nt_command = require("neo-tree.command")
+    vim.api.nvim_create_user_command("Neotree", function(ctx)
+      local action = ctx.fargs[1]
+      if (action == "close" or action == "toggle") and tree_is_only_window() then
+        return
+      end
+      nt_command._command(unpack(ctx.fargs))
+    end, {
+      nargs = "*",
+      complete = "custom,v:lua.require'neo-tree.command'.complete_args",
+      force = true,
+    })
+  end,
   opts = {
     sources = { "filesystem", "buffers", "git_status" },
-    -- Keep the tree alive when every other window in the tab is closed.
-    -- With true, quitting a file opened from the tree leaves Neo-tree as the
-    -- last window, so it closes itself and runs `q!`, killing Neovim.
-    -- Quitting the tree itself (q) still quits Vim when it is the last window.
+    -- Keep the tree alive when every other window in the tab is closed. With
+    -- true, quitting a file opened from the tree left Neo-tree as the last
+    -- window, so it closed itself and ran `q!`, killing Neovim.
     close_if_last_window = false,
     open_files_do_not_replace_types = { "terminal", "Trouble", "trouble", "qf", "Outline" },
     default_component_configs = {
@@ -53,6 +85,17 @@ return {
         ["w"] = "none",
         ["z"] = "none",
         ["<space>"] = "none",
+        -- `q` normally just runs close_window; keep that, except when the tree
+        -- is the only window and Vim would refuse to close it anyway.
+        ["q"] = {
+          desc = "close_window",
+          command = function(state)
+            if tree_is_only_window() then
+              return
+            end
+            require("neo-tree.sources.common.commands").close_window(state)
+          end,
+        },
       },
     },
     -- Lock the sidebar width so it doesn't auto-expand when other
@@ -64,35 +107,6 @@ return {
         event = "neo_tree_window_after_open",
         handler = function(args)
           vim.wo[args.winid].winfixwidth = true
-        end,
-      },
-      {
-        -- `close_if_last_window = false` above stops a file close from
-        -- killing Neovim, but it also means Vim refuses to close the tree
-        -- when it is the only window, leaving an empty one behind. Restore
-        -- the NERDTree behavior here instead: closing the tree as the last
-        -- window quits Vim (`:quit`, so modified buffers still block it).
-        event = "neo_tree_window_after_close",
-        handler = function(args)
-          if args.position == "current" then
-            return
-          end
-          -- The window is only really gone if Vim closed it; when the tree
-          -- is the last window the close is refused (E444) and the winid
-          -- stays valid.
-          if not args.winid or not vim.api.nvim_win_is_valid(args.winid) then
-            return
-          end
-          local tabid = args.tabid
-          if not tabid or not vim.api.nvim_tabpage_is_valid(tabid) then
-            tabid = vim.api.nvim_get_current_tabpage()
-          end
-          if #vim.api.nvim_tabpage_list_wins(tabid) ~= 1 then
-            return
-          end
-          vim.schedule(function()
-            pcall(vim.cmd, "quit")
-          end)
         end,
       },
     },
